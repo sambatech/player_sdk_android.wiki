@@ -107,7 +107,7 @@ player.setMedia(media);
 player.play();
 ```
 
-## Casos do Live ##
+## Casos de Live ##
 
 1) É possível passar o streamName:
 
