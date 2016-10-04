@@ -7,7 +7,7 @@ repositories {
 }
 ...
 dependencies {
-    compile 'com.sambatech.player:sdk-android:0.2.0-beta'
+    compile 'com.sambatech.player:sdk-android:0.2.3-beta'
 }
 ```
 2) Instanciar o SambaPlayer (*interface* de SambaPlayerView) em um View:
