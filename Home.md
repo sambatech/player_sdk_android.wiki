@@ -4,6 +4,7 @@
 
 * [Guia de uso](https://github.com/sambatech/player_sdk_android/wiki/Guia-de-uso)
 * [Referência de classes](https://github.com/sambatech/player_sdk_android/wiki/JavaDoc)
+* [Segurança](https://github.com/sambatech/player_sdk_android/wiki/Seguran%C3%A7a)
 
 **QUALIDADE**
 
