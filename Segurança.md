@@ -1,4 +1,4 @@
-_Obs: Para configurações mais detalhadas de uma mídia, é necessário utilizar `SambaMediaConfig` e não `SambaMedia` que disponibiliza apenas as funcionalidades básicas._
+_Obs: Para configurações mais detalhadas de uma mídia, é necessário utilizar a entidade `SambaMediaConfig` e não `SambaMedia` que possui apenas configurações básicas._
 
 ## DRM
 Configuração para mídias com segurança por DRM.
