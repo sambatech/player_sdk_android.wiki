@@ -1,6 +1,6 @@
 ###Sistema Operacional
 
-O SDK é suportado a partir da versão **4.4** do Sistema Operacional (OS) dos dispositivos móveis.
+O SDK é suportado a partir da versão **4.2** (API 17 - Jelly Bean) do Sistema Operacional (OS) dos dispositivos móveis.
 
 --
 ###Recursos disponíveis por versão
