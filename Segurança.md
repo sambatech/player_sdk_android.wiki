@@ -1,6 +1,7 @@
-#### Android 4.3+ (API 18)
+### Compatibilidade
+Para uso do DRM a versão mínima suportada pelo SDK Android é a **4.3+** (API 18 - Jelly Bean).
 
-_Obs: Para configurações mais detalhadas de uma mídia, é necessário utilizar a entidade `SambaMediaConfig` e não `SambaMedia` que possui apenas configurações básicas._
+_**Obs:** Para configurações mais detalhadas de uma mídia, é necessário utilizar a entidade `SambaMediaConfig` e não `SambaMedia` que possui apenas configurações básicas._
 
 ## DRM
 Configuração para mídias com segurança por DRM.
