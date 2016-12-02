@@ -1,3 +1,5 @@
+#### Android 4.3+ (API 18)
+
 _Obs: Para configurações mais detalhadas de uma mídia, é necessário utilizar a entidade `SambaMediaConfig` e não `SambaMedia` que possui apenas configurações básicas._
 
 ## DRM
