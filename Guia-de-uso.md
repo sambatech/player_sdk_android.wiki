@@ -107,7 +107,19 @@ player.setMedia(media);
 player.play();
 ```
 
-## Casos de Live ##
+### Legendas
+Por padrão o SambaPlayer SDK recupera as legendas da API e exibe um menu para escolha do usuário. Entretanto, é possível carregá-las no começo do vídeo e mudar suas configurações através do objeto `SambaMedia.CaptionsConfig`:
+```java
+player = (SambaPlayer)findViewById(R.id.samba_player);
+SambaMedia media = new SambaMedia();
+// cor em padrão ARGB
+media.captionsConfig = new SambaMedia.CaptionsConfig(0xFFFFCC00, 20, "pt-br");
+...
+player.setMedia(media);
+player.play();
+```
+
+## Casos de Live
 
 1) É possível passar o streamName:
 
