@@ -119,15 +119,14 @@ player.setMedia(media);
 player.play();
 ```
 
-## Casos de Live
+### Live
 
 1) É possível passar o streamName:
-
 ```java
-SambaMediaRequest sbRequest = new SambaMediaRequest(media.ph, null, "liveClient", ""); //equivalente ao streamName=liveClient 
+SambaMediaRequest sbRequest = new SambaMediaRequest(media.ph, null, "liveClient"); // equivalente ao streamName=liveClient 
 ```
 
 2) É possível passar a URL diretamente:
 ```java
-SambaMediaRequest sbRequest = new SambaMediaRequest(media.ph, null,",null, "http://endereçodalive.com/playlist.m3u8"); //equivalente ao alternateLive=http://endereçodalive.com/playlist.m3u8 
+SambaMediaRequest sbRequest = new SambaMediaRequest(media.ph, null, null, "http://endereçodalive.com/playlist.m3u8"); // equivalente ao alternateLive=http://endereçodalive.com/playlist.m3u8
 ```
