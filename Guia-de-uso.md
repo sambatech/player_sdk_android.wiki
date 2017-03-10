@@ -130,3 +130,10 @@ SambaMediaRequest sbRequest = new SambaMediaRequest(media.ph, null, "liveClient"
 ```java
 SambaMediaRequest sbRequest = new SambaMediaRequest(media.ph, null, null, "http://endereçodalive.com/playlist.m3u8"); // equivalente ao alternateLive=http://endereçodalive.com/playlist.m3u8
 ```
+
+### Fallback (Live)
+É possível registrar múltiplas URLs para realizar o controle de falha na reprodução de mídias ao vivo antes que o erro seja exibido ao usuário.
+```java
+SambaMediaRequest request = new SambaMediaRequest("hash_projeto", null, null,
+	"url_live_principal", new String[]{"url_live_fallback_1", "url_live_fallback_2"});
+```
