@@ -7,7 +7,7 @@ repositories {
 }
 ...
 dependencies {
-    compile 'com.sambatech.player:sdk-android:[nome_da_versão]'
+    compile 'com.sambatech.player:sdk-android:0.2.0-beta'
 }
 ```
 2) Instanciar o SambaPlayer (*interface* de SambaPlayerView) em um View:
@@ -107,33 +107,16 @@ player.setMedia(media);
 player.play();
 ```
 
-### Legendas
-Por padrão o SambaPlayer SDK recupera as legendas da API e exibe um menu para escolha do usuário. Entretanto, é possível carregá-las no começo do vídeo e mudar suas configurações através do objeto `SambaMedia.CaptionsConfig`:
-```java
-player = (SambaPlayer)findViewById(R.id.samba_player);
-SambaMedia media = new SambaMedia();
-// cor em padrão ARGB
-media.captionsConfig = new SambaMedia.CaptionsConfig(0xFFFFCC00, 20, "pt-br");
-...
-player.setMedia(media);
-player.play();
+5.3) (opcional) Atributos de inicialização:
+- autoFullscreenMode -> Habilita o modo landscape automático quando o usuário "deitar" o celular ( padrão: false )
+- enableControls -> Exibe ou esconde os controles do player ( padrão: true ). Obs: Os botões centrais de play, pause e loading serão exibidos incondicionalmente.
+
+Exemplo:
+```xml
+<com.sambatech.player.SambaPlayerView
+    app:enableControls="false"
+    app:autoFullscreenMode="true"
+    android:id="@+id/samba_player"/>
 ```
 
-### Live
-
-1) É possível passar o streamName:
-```java
-SambaMediaRequest sbRequest = new SambaMediaRequest(media.ph, null, "liveClient"); // equivalente ao streamName=liveClient 
-```
-
-2) É possível passar a URL diretamente:
-```java
-SambaMediaRequest sbRequest = new SambaMediaRequest(media.ph, null, null, "http://endereçodalive.com/playlist.m3u8"); // equivalente ao alternateLive=http://endereçodalive.com/playlist.m3u8
-```
-
-### Fallback (Live)
-É possível registrar múltiplas URLs para realizar o controle de falha na reprodução de mídias ao vivo antes que o erro seja exibido ao usuário.
-```java
-SambaMediaRequest request = new SambaMediaRequest("hash_projeto", null, null,
-	"url_live_principal", new String[]{"url_live_fallback_1", "url_live_fallback_2"});
-```
+Observação: Você também pode desabilitar os controles a qualquer momento usando o método `.setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
