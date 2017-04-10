@@ -119,4 +119,40 @@ Exemplo:
     android:id="@+id/samba_player"/>
 ```
 
+5.4) (opcional) Mudar o protocolor das chamadas
+- Por default nossas chamadas na API são em https. Se por algum motivo isso não for possível basta mudar antes de fazer a chamada em nossa api:
+```java
+SambaMediaRequest sbRequest = new SambaMediaRequest("986e07f70986265468eae1377424d171", "a7dd940fb617b7af746da3ed42c019e5");
+SambaApiCallback callback = new SambaApiCallback() {
+	@Override
+	public void onMediaListResponse(SambaMedia[] mediaList) {
+		// adicionar a um ListView/ArrayAdapter, etc.
+		ListView list = (ListView)findViewById(R.id.list);
+
+		list.setAdapter(new ArrayAdapter<SambaMedia>(getContext(), 0, mediaList) {
+			@Override
+			public View getView(int position, View convertView, ViewGroup parent) {
+				if (convertView == null)
+					convertView = LayoutInflater.from(getContext()).inflate(R.layout.media_list_item, parent, false);
+
+				SambaMedia media = this.getItem(position);
+				// preencher view do item da lista
+				...
+
+				return convertView;
+			}
+		});
+
+		list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+			@Override
+			public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+				player.setMedia((SambaMedia)parent.getAdapter().getItem(position));
+				player.play();
+			}
+		});
+	};
+sbRequest.protocol = "http";
+api.requestMedia(sbRequest, callback);
+```
+
 Observação: Você também pode desabilitar os controles a qualquer momento usando o método `.setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
