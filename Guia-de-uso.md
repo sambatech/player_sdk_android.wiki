@@ -151,7 +151,7 @@ SambaApiCallback callback = new SambaApiCallback() {
 			}
 		});
 	};
-sbRequest.protocol = "http";
+sbRequest.protocol = SambaMediaRequest.Protocol.HTTP;
 api.requestMedia(sbRequest, callback);
 ```
 
