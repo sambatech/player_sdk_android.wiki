@@ -158,7 +158,7 @@ api.requestMedia(sbRequest, callback);
 Observação: Você também pode desabilitar os controles a qualquer momento usando o método `.setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
 
 ### Chromecast
-Para habilitar o Chromecast no escopo do `SambaPlayer` (i.e. na Activity onde o player é utilizado), efetue as seguintes configurações:
+Para habilitar o Chromecast no `SambaPlayer`, efetue as seguintes configurações na Activity onde o player é utilizado:
 ```java
 private SambaCast sambaCast;
 
