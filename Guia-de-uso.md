@@ -119,7 +119,7 @@ Exemplo:
     android:id="@+id/samba_player"/>
 ```
 
-5.4) (opcional) Mudar o protocolor das chamadas
+5.4) (opcional) Mudar o protocolo das chamadas
 - Por default nossas chamadas na API são em https. Se por algum motivo isso não for possível basta mudar antes de fazer a chamada em nossa api:
 ```java
 SambaMediaRequest sbRequest = new SambaMediaRequest("986e07f70986265468eae1377424d171", "a7dd940fb617b7af746da3ed42c019e5");
@@ -156,3 +156,32 @@ api.requestMedia(sbRequest, callback);
 ```
 
 Observação: Você também pode desabilitar os controles a qualquer momento usando o método `.setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
+
+### Chromecast
+#### Escopo do SambaPlayer
+Para habilitar o Chromecast no escopo do `SambaPlayer` (i.e. na Activity onde o player é utilizado), efetue as seguintes configurações:
+```java
+private SambaCast sambaCast;
+
+protected void onCreate(Bundle savedInstanceState) {
+	...
+	sambaCast = new SambaCast(this);
+}
+protected void onResume() {
+	...
+	sambaCast.notifyActivityResume();
+}
+protected void onPause() {
+	...
+	sambaCast.notifyActivityPause();
+
+	// pauses player when pausing activity, unless when casting,
+	// otherwise casting would get paused.
+	if (player != null && player.hasStarted() && !sambaCast.isCasting())
+		player.pause();
+}
+```
+Em seguida, basta habilitar o suporte ao Chromecast no player informando a instância do `SambaCast`:
+```java
+sambaPlayer.setSambaCast(sambaCast);
+```
