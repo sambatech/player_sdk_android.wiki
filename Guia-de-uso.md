@@ -185,3 +185,40 @@ Em seguida, basta habilitar o suporte ao Chromecast no player informando a inst�
 sambaPlayer.setSambaCast(sambaCast);
 ```
 O botão de cast deverá ser exibido no canto superior direito do player desde que um dispositivo Chromecast se encontre **ativo** e na **mesma rede local** que o dispositivo rodando a app.
+
+### Google Play Services
+Para o devido funcionamento das integrações com Chromecast e com DFP, é necessário se ter a versão do Google Play Services (GPS) atualizada (atualmente 10.2.1). Deste modo, recomendamos verificar esta dependência no início da aplicação, dando oportunidade ao usuário para atualizá-la antes de usar seu app (mesma abordagem do Gmail).
+
+Abaixo está sendo criada uma `Activity` registrada como *launcher* no AndroidManifest.xml:
+```xml
+<activity android:name=".activities.PrepareActivity">
+	<intent-filter>
+		<action android:name="android.intent.action.MAIN"/>
+		<category android:name="android.intent.category.LAUNCHER"/>
+	</intent-filter>
+</activity>
+```
+Onde a verificação deve ser efetuada no método `onResume()`:
+```java
+@Override
+protected void onResume() {
+	super.onResume();
+
+	GoogleApiAvailability apiAvailability = GoogleApiAvailability.getInstance();
+	int status = apiAvailability.isGooglePlayServicesAvailable(this);
+
+	Log.i(TAG, "checkAndUpdateGPSIfNeeded: " + apiAvailability.getErrorString(status));
+
+	if (status == ConnectionResult.SUCCESS) {
+		startActivity(new Intent(PrepareActivity.this, MainActivity.class));
+		finish();
+		return;
+	}
+
+	// update GPS to latest version
+	Dialog errorDialog = apiAvailability.getErrorDialog(this, status, 0);
+	errorDialog.setCancelable(false);
+	errorDialog.show();
+}
+```
+Para maiores informações visite a [documentação oficial do Android](https://developers.google.com/android/guides/setup).
