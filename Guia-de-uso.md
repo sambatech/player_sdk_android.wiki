@@ -210,7 +210,7 @@ Abaixo está sendo criada uma `Activity` registrada como *launcher* no "AndroidM
 	</intent-filter>
 </activity>
 ```
-E onde a verificação deverá ser efetuada no método `onResume()` e, em caso de sucesso (GPS atualizado), a tela inicial é carregada:
+E onde a verificação deverá ser efetuada no método `onResume()` e, em caso de sucesso (GPS atualizado), a tela inicial é carregada e o `Activity` de configuração é finalizado:
 ```java
 /**
  * Activity to prepare the environment to run the app.
