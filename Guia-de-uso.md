@@ -187,7 +187,7 @@ sambaPlayer.setSambaCast(sambaCast);
 O botão de cast deverá ser exibido no canto superior direito do player desde que um dispositivo Chromecast se encontre **ativo** e na **mesma rede local** que o dispositivo rodando a app.
 
 ### Google Play Services
-Para o devido funcionamento das integrações com Chromecast e com DFP, é necessário se ter a versão do Google Play Services (GPS) atualizada (atualmente 10.2.1). Deste modo, recomendamos verificar esta dependência no início da aplicação, dando oportunidade ao usuário para atualizá-la antes de usar seu app (mesma abordagem do Gmail).
+Para o devido funcionamento das integrações com Chromecast e com DFP, é necessário que o Android OS tenha a versão do Google Play Services (GPS) instalada e atualizada (atualmente 10.2.1). Deste modo, recomendamos verificar esta dependência no início da aplicação, dando oportunidade ao usuário para atualizá-la antes de usar seu app (mesma abordagem do Gmail).
 
 Caso o GPS esteja desatualizado, o app iniciará e solicitará a atualização ao usuário:
 
