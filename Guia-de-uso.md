@@ -189,6 +189,18 @@ O botão de cast deverá ser exibido no canto superior direito do player desde q
 ### Google Play Services
 Para o devido funcionamento das integrações com Chromecast e com DFP, é necessário se ter a versão do Google Play Services (GPS) atualizada (atualmente 10.2.1). Deste modo, recomendamos verificar esta dependência no início da aplicação, dando oportunidade ao usuário para atualizá-la antes de usar seu app (mesma abordagem do Gmail).
 
+Caso o GPS esteja desatualizado, o app iniciará e solicitará a atualização ao usuário:
+
+![screenshot_2017-05-23-15-50-58](https://cloud.githubusercontent.com/assets/484062/26375118/19a28f12-3fde-11e7-86f2-150d51138deb.jpg)
+
+Em seguida, ele será redirecionado ao app do Google Play Store onde ele deve pressionar o botão "Atualizar" e autorizar as permissões requeridas:
+
+![screenshot_2017-05-23-15-47-57](https://cloud.githubusercontent.com/assets/484062/26375154/2e2f0ee2-3fde-11e7-8aba-9246e0527ffb.jpg)
+![screenshot_2017-05-23-15-48-18](https://cloud.githubusercontent.com/assets/484062/26375162/32e20a34-3fde-11e7-9369-ad6faa0dfbcd.jpg)
+![screenshot_2017-05-23-15-48-25](https://cloud.githubusercontent.com/assets/484062/26375166/3624630e-3fde-11e7-8100-af372ead1bfc.jpg)
+
+E, ao retornar ao app após o término da atualização, ele deverá ser redirecionado para a tela inicial normalmente.
+
 Abaixo está sendo criada uma `Activity` registrada como *launcher* no "AndroidManifest.xml":
 ```xml
 <activity android:name=".activities.PrepareActivity">
