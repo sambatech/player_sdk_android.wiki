@@ -191,13 +191,13 @@ Para o devido funcionamento das integrações com Chromecast e com DFP, é neces
 
 Caso o GPS esteja desatualizado, o app iniciará e solicitará a atualização ao usuário:
 
-![screenshot_2017-05-23-15-50-58](https://cloud.githubusercontent.com/assets/484062/26375118/19a28f12-3fde-11e7-86f2-150d51138deb.jpg)
+![screenshot_2017-05-23-15-50-58](https://cloud.githubusercontent.com/assets/484062/26375343/e9198dea-3fde-11e7-83a9-cc7889a18531.jpg)
 
 Em seguida, ele será redirecionado ao app do Google Play Store onde ele deve pressionar o botão "Atualizar" e autorizar as permissões requeridas:
 
-![screenshot_2017-05-23-15-47-57](https://cloud.githubusercontent.com/assets/484062/26375154/2e2f0ee2-3fde-11e7-8aba-9246e0527ffb.jpg)
-![screenshot_2017-05-23-15-48-18](https://cloud.githubusercontent.com/assets/484062/26375162/32e20a34-3fde-11e7-9369-ad6faa0dfbcd.jpg)
-![screenshot_2017-05-23-15-48-25](https://cloud.githubusercontent.com/assets/484062/26375166/3624630e-3fde-11e7-8100-af372ead1bfc.jpg)
+![screenshot_2017-05-23-15-47-57](https://cloud.githubusercontent.com/assets/484062/26375341/e8d88304-3fde-11e7-92d0-8b000e1d0146.jpg)
+![screenshot_2017-05-23-15-48-18](https://cloud.githubusercontent.com/assets/484062/26375344/e91e0136-3fde-11e7-9c07-08c9b4d02477.jpg)
+![screenshot_2017-05-23-15-48-25](https://cloud.githubusercontent.com/assets/484062/26375342/e901518a-3fde-11e7-99ce-bceaa839a666.jpg)
 
 E, ao retornar ao app após o término da atualização, ele deverá ser redirecionado para a tela inicial normalmente.
 
