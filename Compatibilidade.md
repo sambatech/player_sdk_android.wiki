@@ -25,7 +25,7 @@ Os recursos oferecidos pela SDK são listados abaixo. Alguns deles não são apl
 |Share Twitter|:x:|
 |Expandir|:white_check_mark:|
 |Output|:white_check_mark:|
-|Legenda|:x:|
+|Legenda|:white_check_mark:|
 |***Demais características***|
 |Internacionalização|:x:
 |Live|:white_check_mark:|
