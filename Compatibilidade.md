@@ -2,7 +2,6 @@
 
 O SDK é suportado a partir da versão **4.2** (API 17 - Jelly Bean) do Android para dispositivos móveis.
 
---
 ### Recursos disponíveis por versão
 
 Os recursos oferecidos pela SDK são listados abaixo. Alguns deles não são aplicados a versões anteriores, por favor verifique a versão do seu SDK e confira abaixo.
@@ -31,7 +30,6 @@ Os recursos oferecidos pela SDK são listados abaixo. Alguns deles não são apl
 |Internacionalização|:x:
 |Live|:white_check_mark:|
 
---
 ### Dispositivos Móveis Avaliados
 
 **Celulares** e **tablets** avaliados pela equipe de desenvolvimento.
