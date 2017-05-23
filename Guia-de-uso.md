@@ -189,7 +189,7 @@ O botão de cast deverá ser exibido no canto superior direito do player desde q
 ### Google Play Services
 Para o devido funcionamento das integrações com Chromecast e com DFP, é necessário se ter a versão do Google Play Services (GPS) atualizada (atualmente 10.2.1). Deste modo, recomendamos verificar esta dependência no início da aplicação, dando oportunidade ao usuário para atualizá-la antes de usar seu app (mesma abordagem do Gmail).
 
-Abaixo está sendo criada uma `Activity` registrada como *launcher* no AndroidManifest.xml:
+Abaixo está sendo criada uma `Activity` registrada como *launcher* no "AndroidManifest.xml":
 ```xml
 <activity android:name=".activities.PrepareActivity">
 	<intent-filter>
@@ -200,25 +200,39 @@ Abaixo está sendo criada uma `Activity` registrada como *launcher* no AndroidMa
 ```
 Onde a verificação deve ser efetuada no método `onResume()`:
 ```java
-@Override
-protected void onResume() {
-	super.onResume();
+/**
+ * Activity to prepare the environment to run the app.
+ */
+public final class PrepareActivity extends Activity {
 
-	GoogleApiAvailability apiAvailability = GoogleApiAvailability.getInstance();
-	int status = apiAvailability.isGooglePlayServicesAvailable(this);
+	private static final String TAG = "PrepareActivity";
 
-	Log.i(TAG, "checkAndUpdateGPSIfNeeded: " + apiAvailability.getErrorString(status));
-
-	if (status == ConnectionResult.SUCCESS) {
-		startActivity(new Intent(PrepareActivity.this, MainActivity.class));
-		finish();
-		return;
+	@Override
+	protected void onResume() {
+		super.onResume();
+		checkAndUpdateGPSIfNeeded();
 	}
 
-	// update GPS to latest version
-	Dialog errorDialog = apiAvailability.getErrorDialog(this, status, 0);
-	errorDialog.setCancelable(false);
-	errorDialog.show();
+	/**
+	 * Verify whether Google Play Services (GPS) is up-to-date and try to update it.
+	 */
+	private void checkAndUpdateGPSIfNeeded() {
+		GoogleApiAvailability apiAvailability = GoogleApiAvailability.getInstance();
+		int status = apiAvailability.isGooglePlayServicesAvailable(this);
+
+		Log.i(TAG, "checkAndUpdateGPSIfNeeded: " + apiAvailability.getErrorString(status));
+
+		if (status == ConnectionResult.SUCCESS) {
+			startActivity(new Intent(PrepareActivity.this, MainActivity.class));
+			finish();
+			return;
+		}
+
+		// update GPS to latest version
+		Dialog errorDialog = apiAvailability.getErrorDialog(this, status, 0);
+		errorDialog.setCancelable(false);
+		errorDialog.show();
+	}
 }
 ```
 Para maiores informações visite a [documentação oficial do Android](https://developers.google.com/android/guides/setup).
