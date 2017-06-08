@@ -155,7 +155,7 @@ sbRequest.protocol = SambaMediaRequest.Protocol.HTTP;
 api.requestMedia(sbRequest, callback);
 ```
 
-5.5) (opcional) É possível desabilitar o ABR ( e setar um output inicial ) via código usando nosso método .play(Boolean abrEnabled, int outputIndex):
+5.5) (opcional) É possível desabilitar o ABR ( e definir um output inicial ) via código usando nosso método `play(boolean abrEnabled, int outputIndex)`:
 ```java
 player = (SambaPlayer)findViewById(R.id.samba_player);
 SambaMedia media = new SambaMedia();
@@ -164,11 +164,11 @@ media.title = "Título da mídia";
 media.theme = 0xFF996633;
 ...
 player.setMedia(media);
-player.play(false, 0); //
+player.play(false, 0);
 ```
 Ps: O output inicial permite valores de 0 a 4 ( em ordem crescente de qualidade ) dependendo dos suportados pela mídia. 
 
-Observação: Você também pode desabilitar os controles a qualquer momento usando o método `.setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
+Observação: Você também pode desabilitar os controles a qualquer momento usando o método `setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
 
 ### Chromecast
 Para habilitar o Chromecast no `SambaPlayer`, efetue as seguintes configurações na Activity onde o player é utilizado:
