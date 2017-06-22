@@ -9,4 +9,4 @@
 **QUALIDADE**
 
 * [Compatibilidade](https://github.com/sambatech/player_sdk_android/wiki/Compatibilidade)
-* [Cenários de Testes] (https://github.com/sambatech/player_sdk_android/wiki/Cen%C3%A1rios-de-Testes)
+* [Cenários de Testes](https://github.com/sambatech/player_sdk_android/wiki/Cen%C3%A1rios-de-Testes)
