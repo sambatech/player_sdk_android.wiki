@@ -168,16 +168,16 @@ player.play(false, 0);
 ```
 PS: O output inicial permite valores de 0 a 4 ( em ordem crescente de qualidade ) dependendo dos suportados pela mídia.
 
-Observação: Você também pode desabilitar os controles a qualquer momento usando o método `setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
-
 6.0) Para implementar uma transmissão ao vivo, basta seguir os passos abaixo. Existe também a possibilidade de adicionar URLs de fallback caso a primeira não esteja funcionando:
 ```java
-SambaMediaRequest request = new SambaMediaRequest("{player hash}", null, "{URL principal da LIVE}",
+SambaMediaRequest request = new SambaMediaRequest("{player hash}", null, null, "{URL principal da LIVE}",
 	new String[]{ //OPCIONAL
 		"{URL 1 de Backup da LIVE}",
 		"{URL 2 de Backup da LIVE}"
 });
 ```
+
+Observação: Você também pode desabilitar os controles a qualquer momento usando o método `setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
 
 ### Chromecast
 Para habilitar o Chromecast no `SambaPlayer`, efetue as seguintes configurações na Activity onde o player é utilizado:
