@@ -170,7 +170,7 @@ Ps: O output inicial permite valores de 0 a 4 ( em ordem crescente de qualidade 
 
 6.0) Para implementar uma transmissão ao vivo existe a possibilidade também de adicionar URLs de fallback caso a primeira não esteja funcionando :
 ```java
-media = new LiquidMedia();
+LiquidMedia media = new LiquidMedia();
 media.ph = {player_hash};
 media.streamUrl = "{URL principal da LIVE}";
 media.backupUrls = new String[]{ //OPCIONAL
