@@ -168,6 +168,20 @@ player.play(false, 0);
 ```
 Ps: O output inicial permite valores de 0 a 4 ( em ordem crescente de qualidade ) dependendo dos suportados pela mídia. 
 
+6.0) Para implementar uma transmissão ao vivo existe a possibilidade também de adicionar URLs de fallback caso a primeira não esteja funcionando :
+```java
+media = new LiquidMedia();
+media.ph = {player_hash};
+media.streamUrl = "{URL principal da LIVE}";
+media.backupUrls = new String[]{ //OPCIONAL
+    "{URL 1 de Backup da LIVE}",
+    "{URL 2 de Backup da LIVE}"
+};
+media.title = "{Título da Live}";
+media.description = "{Descrição da Live}";
+
+```
+
 Observação: Você também pode desabilitar os controles a qualquer momento usando o método `setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
 
 ### Chromecast
