@@ -3,8 +3,9 @@
 **DOCUMENTAÇÕES**
 
 * [Guia de uso](https://github.com/sambatech/player_sdk_android/wiki/Guia-de-uso)
-* [Referência de classes](http://dev.sambatech.com/documentation/androidsdk/index.html)
+* [Publicidade](https://github.com/sambatech/player_sdk_android/wiki/Publicidade)
 * [Segurança](https://github.com/sambatech/player_sdk_android/wiki/Seguran%C3%A7a)
+* [Referência de classes](http://dev.sambatech.com/documentation/androidsdk/index.html)
 
 **QUALIDADE**
 
