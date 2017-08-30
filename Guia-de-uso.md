@@ -274,6 +274,6 @@ Para maiores informações visite a [documentação oficial do Android](https://
 
 ### Planos futuros
 #### Velocidade de reprodução (playback)
-O SambaPlayer SDK para Android ainda não possui suporte a este recurso, pois é um recurso [disponível somente a partir da API 23](https://developer.android.com/reference/android/media/PlaybackParams.html#setSpeed(float)) do Android. Como garantimos o suporte a partir da API 17, não disponibilizamos deste recurso no momento.
+O SambaPlayer SDK para Android ainda não possui suporte a este recurso, pois é um recurso [disponível somente a partir da API 23](https://developer.android.com/reference/android/media/PlaybackParams.html#setSpeed(float)) do Android. Como garantimos o suporte desde a API 17, não disponibilizamos deste recurso no momento.
 
 Como plano de ação, estaremos realizando a atualização do ExoPlayer (v1 para v2) em breve, que é o reprodutor de mídias utilizado internamente. Deste modo, será possível adicionar este e diversos outros recursos sem deixar de garantir o suporte à API 17.
