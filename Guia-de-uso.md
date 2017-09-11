@@ -10,9 +10,9 @@ dependencies {
     compile 'com.sambatech.player:sdk-android:0.2.0-beta'
 }
 ```
-2) Instanciar o SambaPlayer (*interface* de SambaPlayerView) em um View:
+2) Instanciar o SambaPlayer (*interface* de SambaPlayer) em um View:
 ```xml
-<com.sambatech.player.SambaPlayerView
+<com.sambatech.player.SambaPlayer
     android:id="@+id/samba_player"/>
 ```
 
@@ -113,11 +113,12 @@ player.play();
 
 Exemplo:
 ```xml
-<com.sambatech.player.SambaPlayerView
+<com.sambatech.player.SambaPlayer
     app:enableControls="false"
     app:autoFullscreenMode="true"
     android:id="@+id/samba_player"/>
 ```
+Observação: Você também pode desabilitar os controles a qualquer momento usando o método `setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles.
 
 5.4) (opcional) Mudar o protocolo das chamadas
 - Por default nossas chamadas na API são em https. Se por algum motivo isso não for possível basta mudar antes de fazer a chamada em nossa api:
@@ -168,7 +169,13 @@ player.play(false, 0);
 ```
 PS: O output inicial permite valores de 0 a 4 ( em ordem crescente de qualidade ) dependendo dos suportados pela mídia.
 
-6.0) Para implementar uma transmissão ao vivo, basta seguir os passos abaixo. Existe também a possibilidade de adicionar URLs de fallback caso a primeira não esteja funcionando:
+### Live
+Para implementar uma transmissão ao vivo, basta especificar o ID do canal de live e informar o tipo de playback como live (terceiro parâmetro `true`) conforme exemplo abaixo:
+```java
+SambaMediaRequest request = new SambaMediaRequest("{player hash}", "{ID do canal de Live}", true);
+```
+
+Existe também a possibilidade de transmitir uma live externa (sem ID) e/ou adicionar URLs de fallback caso a primeira não esteja funcionando:
 ```java
 SambaMediaRequest request = new SambaMediaRequest("{player hash}", null, null, "{URL principal da LIVE}",
 	new String[]{ //OPCIONAL
@@ -176,8 +183,6 @@ SambaMediaRequest request = new SambaMediaRequest("{player hash}", null, null, "
 		"{URL 2 de Backup da LIVE}"
 });
 ```
-
-Observação: Você também pode desabilitar os controles a qualquer momento usando o método `setEnableControls(flag)` onde a flag é um Boolean indicando o estado dos controles
 
 ### Chromecast
 Para habilitar o Chromecast no `SambaPlayer`, efetue as seguintes configurações na Activity onde o player é utilizado:
