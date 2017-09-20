@@ -36,6 +36,9 @@ SambaEventBus.subscribe(new SambaPlayerListener() {
 	public void onStop(SambaEvent e) {...}
 
 	@Override
+	public void onProgress(SambaEvent e) {...}
+
+	@Override
 	public void onFinish(SambaEvent e) {...}
 
 	@Override
