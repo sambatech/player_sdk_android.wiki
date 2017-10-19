@@ -172,6 +172,14 @@ player.play(false, 0);
 ```
 PS: O output inicial permite valores de 0 a 4 ( em ordem crescente de qualidade ) dependendo dos suportados pela mídia.
 
+5.6) (opcional) É possível restringir os botões que serão exibidos no player. Com o método `.setControlsVisible`  é possível desabilitar ou habilitar botões e a seekbar:
+
+```java
+player.setControlsVisible(false, Controls.FULLSCREEN, Controls.PLAY); //retira o botão de fullscreen e play
+```
+
+PS: O método deve ser chamado após o `.play()`.
+
 ### Live
 Para implementar uma transmissão ao vivo, basta especificar o ID do canal de live e informar o tipo de playback como live (terceiro parâmetro `true`) conforme exemplo abaixo:
 ```java
