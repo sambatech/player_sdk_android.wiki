@@ -172,10 +172,10 @@ player.play(false, 0);
 ```
 PS: O output inicial permite valores de 0 a 4 ( em ordem crescente de qualidade ) dependendo dos suportados pela mídia.
 
-5.6) (opcional) É possível restringir os botões que serão exibidos no player. Com o método `.setControlsVisible`  é possível desabilitar ou habilitar botões e a seekbar:
+5.6) (opcional) É possível restringir os controles que serão exibidos no player. Basta utilizar o método `setHideControls()`:
 
 ```java
-player.setControlsVisible(false, Controls.FULLSCREEN, Controls.PLAY); //retira o botão de fullscreen e play
+player.setHideControls(SambaPlayer.Controls.FULLSCREEN, SambaPlayer.Controls.PLAY); // retira o botão de fullscreen e play
 ```
 
 PS: O método deve ser chamado após o `.play()`.
