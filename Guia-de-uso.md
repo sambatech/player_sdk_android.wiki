@@ -178,8 +178,6 @@ PS: O output inicial permite valores de 0 a 4 ( em ordem crescente de qualidade 
 player.setHideControls(SambaPlayer.Controls.FULLSCREEN, SambaPlayer.Controls.PLAY); // retira o botão de fullscreen e play
 ```
 
-PS: O método deve ser chamado após o `.play()`.
-
 ### Live
 Para implementar uma transmissão ao vivo, basta especificar o ID do canal de live e informar o tipo de playback como live (terceiro parâmetro `true`) conforme exemplo abaixo:
 ```java
