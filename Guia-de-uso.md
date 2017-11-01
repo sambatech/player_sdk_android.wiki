@@ -286,6 +286,12 @@ public final class PrepareActivity extends Activity {
 
 Para maiores informações visite a [documentação oficial do Android](https://developers.google.com/android/guides/setup).
 
+### Dicas de uso
+#### Fullscreen
+Quando o Player entra em modo tela cheia, ele maximiza suas dimensões de acordo com o tamanho disponível da `Activity` na tela. Com isto, deve-se tomar o cuidado para que demais elementos da sua tela não sobreponham o Player nesse momento.
+
+Uma sugestão para evitar este comportamento seria utilizar os _listeners_ `onFullscreen()` e `onFullscreenExit()` para ocultar e exibir os demais elementos da sua tela. Outra forma seria sempre alinhar os demais elementos acima ou abaixo em relação ao Player. Desta forma, não ocorrerá nenhuma sobreposição de elementos.
+
 ### Planos futuros
 #### Velocidade de reprodução (playback)
 O SambaPlayer SDK para Android ainda não possui suporte a este recurso, pois é um recurso [disponível somente a partir da API 23](https://developer.android.com/reference/android/media/PlaybackParams.html#setSpeed(float)) do Android. Como garantimos o suporte desde a API 17, não disponibilizamos deste recurso no momento.
