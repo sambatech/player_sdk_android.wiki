@@ -178,6 +178,23 @@ PS: O output inicial permite valores de 0 a 4 ( em ordem crescente de qualidade 
 player.setHideControls(SambaPlayer.Controls.FULLSCREEN, SambaPlayer.Controls.PLAY); // retira o botão de fullscreen e play
 ```
 
+5.7) (opcional) É possível colocar a URL de uma imagem (Thumb) para ser exibida em background durante a reprodução de áudios:
+
+```java
+player = (SambaPlayer)findViewById(R.id.samba_player);
+SambaApi api = new SambaApi(this);
+api.requestMedia(new SambaMediaRequest("34f07cf52fd85ccfc41a39bcf499e83b", "0632f26a442ba9ba3bb9067a45e239e2"), new SambaApiCallback() {
+	@Override
+	public void onMediaResponse(SambaMedia media) {
+                if (media.isAudioOnly) {
+                   media.thumbAudioURL = "http://url_da_imagem...";
+                }
+		player.setMedia(media);
+		player.play();
+	}
+});
+```
+
 ### Live
 Para implementar uma transmissão ao vivo, basta especificar o ID do canal de live e informar o tipo de playback como live (terceiro parâmetro `true`) conforme exemplo abaixo:
 ```java
