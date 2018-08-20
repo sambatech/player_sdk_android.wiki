@@ -217,7 +217,7 @@ private SambaCast sambaCast;
 
 protected void onCreate(Bundle savedInstanceState) {
 	...
-	sambaCast = new SambaCast(this);
+	sambaCast = new SambaCast(this); // Sempre instanciar o objeto "SambaCast" dentro do método "onCreate" de uma "Activity"
 }
 protected void onResume() {
 	...
