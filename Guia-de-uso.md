@@ -213,7 +213,7 @@ SambaMediaRequest request = new SambaMediaRequest("{player hash}", null, null, "
 ### Chromecast
 Para habilitar o Chromecast no `SambaPlayer`, efetue as seguintes configurações:
 
-Na Classe que extende Application do projeto inicializar o "SambaCast" no método "onCreate"
+Na Classe que extende Application do projeto inicializar o "SambaCast" no método "onCreate":
 
 ```java
 
