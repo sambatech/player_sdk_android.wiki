@@ -46,6 +46,27 @@ SambaEventBus.subscribe(new SambaPlayerListener() {
 
 	@Override
 	public void onFullscreenExit(SambaEvent e) {...}
+         
+  	@Override
+	public void onDestroy(SambaEvent e) {...}
+
+	@Override
+	public void onCastConnect(SambaEvent e) {...}
+
+	@Override
+	public void onCastDisconnect(SambaEvent e) {...}
+
+	@Override
+	public void onCastPlay(SambaEvent e) {...}
+ 
+	@Override
+	public void onCastPause(SambaEvent e) {...}
+
+	@Override
+	public void onCastFinish(SambaEvent e) {...}        
+  
+
+
 });
 ```
 5) Recuperar a instância do SambaPlayer, efetuar requisição da mídia, aguardar resposta da API (via callback) e reproduzir:
