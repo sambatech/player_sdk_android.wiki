@@ -7,7 +7,7 @@ repositories {
 }
 ...
 dependencies {
-    compile 'com.sambatech.player:sdk-android:0.12.3-beta'
+    compile 'com.sambatech.player:sdk-android:0.12.4-beta'
 }
 ```
 2) Instanciar o SambaPlayer (*interface* de SambaPlayer) em um View:
@@ -213,19 +213,6 @@ SambaMediaRequest request = new SambaMediaRequest("{player hash}", null, null, "
 ### Chromecast
 Para habilitar o Chromecast no `SambaPlayer`, efetue as seguintes configurações:
 
-Na Classe que extende Application do projeto inicializar o "SambaCast" no método "onCreate":
-
-```java
-
-public final class MyApplication extends Application {
-    protected void onCreate() {
-	  ...
-	  SambaCast.init(getApplicationContext());
-    }
-}
-
-```
-
 
 Na Activity ao qual se utiliza o Player, obter uma instância do objeto "SambaCast" no método "onCreate":
 
@@ -234,7 +221,7 @@ private SambaCast sambaCast;
 
 protected void onCreate(Bundle savedInstanceState) {
 	...
-	sambaCast = SambaCast.getGlobalInstance(this); // Sempre obter o objeto "SambaCast" dentro do método "onCreate" de uma "Activity"
+	sambaCast = new SambaCast(this); // Sempre obter o objeto "SambaCast" dentro do método "onCreate" de uma "Activity"
 }
 protected void onResume() {
 	...
