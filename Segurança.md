@@ -23,7 +23,7 @@ api.requestMedia(new SambaMediaRequest(...), new SambaApiCallback() {
 			drmRequest.addLicenseParam("Ticket", "...");
 			// load player with media
                         
-                        drmRequest.setToken("drm token...") // Token for new Samba DRM
+                        drmRequest.setToken("drm token...") // set Token when is new Samba DRM
 		}
 		// regular media
 		else {
