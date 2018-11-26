@@ -144,7 +144,7 @@ O método "toString()" de SambaTrack retorna Strings no formato "1920 x 1080 - 
 
 ###### 2.1.3.2 SambaSubtitle
 
-A classe SambaTrack representa uma está disponível para download. Abaixo a descrição dos atributos:
+A classe SambaTrack representa uma legenda que está disponível para download. Abaixo a descrição dos atributos:
 
 ```java
 public class SambaSubtitle {
