@@ -122,3 +122,24 @@ public class SambaDownloadRequest {
 ```
 
 > Cada um dos atributos de SambaDownloadRequest devem ser acessados por seus respectivos getters e setters quando necessário
+
+###### 2.1.3.1 SambaTrack
+
+A classe SambaTrack representa uma resolução ou uma faixa de áudio que está disponível para download. Abaixo a descrição dos atributos:
+
+```java
+public class SambaTrack {
+
+    private String title; // Título padrão para a track. Ex: "1920 x 1080"
+    private Double sizeInMB; // Tamanho da track em MB
+    private int width; // tamanho da largura da resolução da track, quando video. Ex: 1920
+    private int height; // tamanho da altura da resolução da track, quando video. Ex: 1080
+    private boolean isAudio; // Informa se uma track é faixa de áudio ou não
+}
+```
+
+> Cada um dos atributos de SambaTrack devem ser acessados por seus respectivos getters e setters quando necessário
+
+O método "toString()" de SambaTrack retorna Strings no formato "1920 x 1080 - 3526,97 MB" quando video e "inglês, Estéreo - 1,50 MB" quando aúdio. 
+
+###### 2.1.3.2 SambaSubtitle
