@@ -143,3 +143,13 @@ public class SambaTrack {
 O método "toString()" de SambaTrack retorna Strings no formato "1920 x 1080 - 3526,97 MB" quando video e "inglês, Estéreo - 1,50 MB" quando aúdio. 
 
 ###### 2.1.3.2 SambaSubtitle
+
+A classe SambaTrack representa uma está disponível para download. Abaixo a descrição dos atributos:
+
+```java
+public class SambaSubtitle {
+    private String title; // Título da legenda. Ex: Português Brasil
+}
+```
+
+> Cada um dos atributos de SambaSubtitle devem ser acessados por seus respectivos getters e setters quando necessário
