@@ -38,7 +38,11 @@ public class MainApplication extends Application {
 
 ### 2. Download de Medias
 
-#### 2.1 Criando uma SambaDownloadRequest
+#### 2.1 Realizando downloads de Medias
+
+Para efetuar downloads através de SambaDownloadManager é necessário antes solicitar as informações disponíveis da determinada media, como resoluções disponíveis para download e seus tamanhos em MB,  podendo quando disponibilizadas essas informações, ser construída uma interface gráfica para o usuário selecionar o que deseja baixar. Após o usuário selecionar o que deseja o download pode ser realizado. 
+
+##### 2.1.1 Criando uma SambaDownloadRequest
 
 SambaDownloadRequest é uma classe que contém todos os dados necessários para a efetuação de um download no SDK, sendo o mesmo preenchido durante o fluxo de solicitação de download por parte do usuário. O primeiro passo para se solicitar um download é criar uma instância de SambaDownloadRequest passando o Project Hash e ID de uma media:
 
