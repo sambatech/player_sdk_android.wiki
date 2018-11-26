@@ -13,3 +13,23 @@ dependencies {
     implementation 'com.sambatech.player:sdk-android:0.13.3-beta'
 }
 ```
+
+#### 1.2 Inicializar SambaDownloadManager na Classe Application do projeto
+
+No SDK do Samba Player, todos os fluxos e verificações relacionadas com downloads são realizadas através da instância única("**SambaDownloadManager.getInstance()**") de SambaDownloadManager. Para que o SDK trabalhe de forma correta é necessário inicializar o gerenciador de downloads no método "**onCreate()**" da classe Application da aplicação como no exemplo abaixo:
+
+```java
+public class MainApplication extends Application {
+    ...
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        ...
+
+	SambaDownloadManager.getInstance().init(this);
+    }
+}
+
+```
