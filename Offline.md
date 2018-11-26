@@ -58,7 +58,7 @@ Caso se trate de uma solicitação de download de media protegida por DRM é nec
 
 ##### 2.1.2 Preparando um download
 
-Após criar uma SambaDownloadRequest é necessário preparar o download, que é o processo onde se obtém os dados da média ao qual se quer baixar, como resoluções e seus tamanhos em MB, legendas(quando houver), faixas de áudio separadas(quando houver), etc. A solicitação das informações é feita através do método "SambaDownloadManager.getInstance().prepareDownload" passando a SambaDownloadRequest criada no passo anterior como primeiro parâmetro e um callback do tipo "SambaDownloadRequestListener" como segundo:
+Após criar uma SambaDownloadRequest é necessário preparar o download, que é o processo onde se obtém os dados da média ao qual se quer baixar, como resoluções e seus tamanhos em MB, legendas(quando houver), faixas de áudio separadas(quando houver), etc. A solicitação das informações é feita através do método "SambaDownloadManager.getInstance().prepareDownload()" passando a "SambaDownloadRequest" criada no passo anterior como primeiro parâmetro e um callback do tipo "SambaDownloadRequestListener" como segundo:
 
 ```java
 
