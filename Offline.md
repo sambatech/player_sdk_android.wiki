@@ -35,3 +35,21 @@ public class MainApplication extends Application {
 ```
 
 > Caso SambaDownloadManager não seja inicializado, o SDK lançará uma RuntimeException quando qualquer método em SambaDownloadManager.getInstance() for invocado.
+
+### 2. Download de Medias
+
+#### 2.1 Criando uma SambaDownloadRequest
+
+SambaDownloadRequest é uma classe que contém todos os dados necessários para a efetuação de um download no SDK, sendo o mesmo preenchido durante o fluxo de solicitação de download por parte do usuário. O primeiro passo para se solicitar um download é criar uma instância de SambaDownloadRequest passando o Project Hash e ID de uma media:
+
+```java
+ SambaDownloadRequest sambaDownloadRequest = new SambaDownloadRequest("Project Hash", "Media ID");
+```
+
+Caso se trate de uma solicitação de download de media protegida por DRM é necessário colocar o DRM token em SambaDownloadRequest:
+
+```java
+sambaDownloadRequest.setDrmToken("DRM token...");          
+```
+
+
