@@ -87,7 +87,7 @@ Após criar uma SambaDownloadRequest é necessário preparar o download, que é 
 O callback "SambaDownloadRequestListener" possui dois métodos que são invocados dependendo do resultado da preparação de um download:
 
 ```java
-onDownloadRequestPrepared(SambaDownloadRequest sambaDownloadRequest) 
+public void onDownloadRequestPrepared(SambaDownloadRequest sambaDownloadRequest) 
 ```
 É chamado quando a preparação do download obteve sucesso e uma SambaDownloadRequest é retornada via parâmetro contendo dados da media em questão:
 
@@ -98,3 +98,27 @@ public void onDownloadRequestFailed(Error error, String msg)
 
 ##### 2.1.3 Manipulando uma SambaDownloadRequest
 
+Após a preparação de um download, a SambaDownloadRequest retornada pelo callback "onDownloadRequestPrepared(SambaDownloadRequest sambaDownloadRequest)" já possui as informações necessárias para o usuário iniciar um download. Abaixo os atributos da classe com as respectivas descrições:
+
+```java
+public class SambaDownloadRequest {
+
+    private String mediaId; // ID da media para download
+    private String projectHash; // Project Hash da media para download
+    private String drmToken; // DRM token para medias protegidas
+
+    // Atributos preenchidos após preparação do download
+    private SambaMedia sambaMedia; // Instância de SambaMedia para o ID passado em "mediaId"
+
+    private List<SambaTrack> sambaVideoTracks; // Lista de resoluções de video disponíveis para download representadas por SambaTrack
+    private List<SambaTrack> sambaAudioTracks; // Lista de faixas de audio disponíveis para download representadas por SambaTrack
+    private List<SambaSubtitle> sambaSubtitles; // Lista de legendas disponíveis para download representadas por SambaSubtitle
+
+    // Atributos que devem ser preenchidos para se iniciar o download
+    private List<SambaTrack> sambaTracksForDownload; // Lista de resoluções de video ou faixas de áudio para se efetuar o download
+    private List<SambaSubtitle> sambaSubtitlesForDownload; // Lista de legendas para se efetuar o download
+
+}
+```
+
+> Cada um dos atributos de SambaDownloadRequest devem ser acessados por seus respectivos getters e setters quando necessário
