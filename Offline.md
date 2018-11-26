@@ -84,3 +84,17 @@ Após criar uma SambaDownloadRequest é necessário preparar o download, que é 
 
 ```
 
+O callback "SambaDownloadRequestListener" possui dois métodos que são invocados dependendo do resultado da preparação de um download:
+
+```java
+onDownloadRequestPrepared(SambaDownloadRequest sambaDownloadRequest) 
+```
+É chamado quando a preparação do download obteve sucesso e uma SambaDownloadRequest é retornada via parâmetro contendo dados da media em questão:
+
+```java
+public void onDownloadRequestFailed(Error error, String msg) 
+```
+É chamado quando a preparação do download falhou sucesso.
+
+##### 2.1.3 Manipulando uma SambaDownloadRequest
+
