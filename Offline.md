@@ -33,3 +33,5 @@ public class MainApplication extends Application {
 }
 
 ```
+
+> Caso SambaDownloadManager não seja inicializado, o SDK lançará uma RuntimeException quando qualquer método em SambaDownloadManager.getInstance() for invocado.
