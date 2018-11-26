@@ -40,11 +40,11 @@ public class MainApplication extends Application {
 
 #### 2.1 Realizando downloads de Medias
 
-Para efetuar downloads através de SambaDownloadManager é necessário antes solicitar as informações disponíveis da determinada media, como resoluções disponíveis para download e seus tamanhos em MB,  podendo quando disponibilizadas essas informações, ser construída uma interface gráfica para o usuário selecionar o que deseja baixar. Após o usuário selecionar o que deseja o download pode ser realizado. 
+Para efetuar downloads através de SambaDownloadManager é necessário antes solicitar as informações disponíveis da determinada media, como resoluções disponíveis para download e seus tamanhos em MB,  podendo, quando disponibilizadas essas informações, ser construída uma interface gráfica para o usuário selecionar o que deseja baixar. Após o usuário selecionar o que deseja o download pode ser realizado. 
 
 ##### 2.1.1 Criando uma SambaDownloadRequest
 
-SambaDownloadRequest é uma classe que contém todos os dados necessários para a efetuação de um download no SDK, sendo o mesmo preenchido durante o fluxo de solicitação de download por parte do usuário. O primeiro passo para se solicitar um download é criar uma instância de SambaDownloadRequest passando o Project Hash e ID de uma media:
+SambaDownloadRequest é uma classe que contém todos os dados necessários para a efetuação de um download no SDK, sendo a mesmo preenchido durante o fluxo de solicitação de download por parte do usuário. O primeiro passo para se solicitar um download é criar uma instância de SambaDownloadRequest passando o Project Hash e ID de uma media:
 
 ```java
  SambaDownloadRequest sambaDownloadRequest = new SambaDownloadRequest("Project Hash", "Media ID");
@@ -53,7 +53,34 @@ SambaDownloadRequest é uma classe que contém todos os dados necessários para 
 Caso se trate de uma solicitação de download de media protegida por DRM é necessário colocar o DRM token em SambaDownloadRequest:
 
 ```java
-sambaDownloadRequest.setDrmToken("DRM token...");          
+ sambaDownloadRequest.setDrmToken("DRM token...");          
 ```
 
+##### 2.1.2 Preparando um download
+
+Após criar uma SambaDownloadRequest é necessário preparar o download, que o processo onde se obtém os dados da média ao qual se quer baixar, como resoluções e seus tamanhos em MB, legendas(quando houver), faixas de áudio separadas(quando houver), etc. A solicitação das informações é feita através do método "SambaDownloadManager.getInstance().prepareDownload" passando a SambaDownloadRequest criada no passo anterior como primeiro parâmetro um callback do tipo "SambaDownloadRequestListener" como segundo:
+
+```java
+
+            SambaDownloadManager.getInstance().prepareDownload(sambaDownloadRequest, new SambaDownloadRequestListener() {
+                @Override
+                public void onDownloadRequestPrepared(SambaDownloadRequest sambaDownloadRequest) {
+                    progressContainer.setVisibility(View.GONE);
+                    buildDialog(sambaDownloadRequest);
+                }
+
+                @Override
+                public void onDownloadRequestFailed(Error error, String msg) {
+                    progressContainer.setVisibility(View.GONE);
+                    AlertDialog.Builder builder = new AlertDialog.Builder(OfflineActivity.this)
+                            .setTitle("Aviso")
+                            .setMessage("Erro ao requisitar o Download.")
+                            .setPositiveButton(android.R.string.ok,null);
+
+
+                    builder.create().show();
+                }
+            });
+
+```
 
