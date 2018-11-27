@@ -306,7 +306,7 @@ Para cancelar todos os downloads em andamento basta invocar o método "cancelAll
 
 ```java
 
-SambaDownloadManager.getInstance().cancelAllDownloads()
+SambaDownloadManager.getInstance().cancelAllDownloads();
 
 ```
 
@@ -325,4 +325,31 @@ Para cancelar um download em andamento basta invocar o método "cancelDownload()
 ```
 
 > **O método "isDownloading(mediaID)" pode ser utilizado para verificar se uma media está sendo baixada**
+
+##### 2.2.3 Deletando todos os downloads
+
+Para deletar todos os downloads basta invocar o método "deleteAllDownloads()" em SambaDownloadManager:
+
+```java
+
+SambaDownloadManager.getInstance().deleteAllDownloads();
+
+```
+
+##### 2.2.4 Deletando um download
+
+Para deletar um download em andamento basta invocar o método "deleteDownload()" em SambaDownloadManager passando o id da media:
+
+```java
+
+if (SambaDownloadManager.getInstance().isDownloaded(mediaID)) {
+
+   SambaDownloadManager.getInstance().deleteDownload(mediaID);
+    
+}
+
+```
+
+> **O método "isDownloaded(mediaID)" pode ser utilizado para verificar se uma media já foi baixada**
+
 
