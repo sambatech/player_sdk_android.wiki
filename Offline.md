@@ -244,7 +244,7 @@ Através de SambaDownloadManager é possível a colocar uma PendingIntent que de
 
 ```
 
-> **Caso nenhuma PendingIntent seja passada para SambaDownloadManager as notificações abrirão a Launch Activity da aplicação.**
+> **Caso nenhuma PendingIntent seja passada para SambaDownloadManager as notificações abrirão a Activity com intent-filter que contém  a category igual a "android.intent.category.LAUNCHER".**
 
 #### 2.2 Escutando status de downloads
 
