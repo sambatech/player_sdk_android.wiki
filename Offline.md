@@ -153,3 +153,29 @@ public class SambaSubtitle {
 ```
 
 > Cada um dos atributos de SambaSubtitle devem ser acessados por seus respectivos getters e setters quando necessário
+
+##### 2.1.4 Iniciando o download
+
+Para iniciar um download basta invocar para o método "SambaDownloadManager.getInstance().performDownload(actualDownloadRequest);" passando a SambaDownloadRequest preparada com o campo "sambaTracksForDownload" preenchido através do seu setter. Abaixo um exemplo quando um click de uma Dialog que exibe as resoluções existentes é invocado:
+
+```java
+
+    @Override
+    public void onClick(DialogInterface dialogInterface, int i) {
+
+        List<SambaTrack> selectedTracks = new ArrayList<>();
+        for (int j = 0; j < tracksDialogList.getChildCount(); j++) {
+            if (tracksDialogList.isItemChecked(j)) {
+                selectedTracks.add((SambaTrack) tracksAdapter.getItem(j));
+            }
+        }
+
+        actualDownloadRequest.setSambaTracksForDownload(selectedTracks);
+        actualDownloadRequest.enableAllSubtitlesForDownload(); // Habilita o download de todas legendas existentes
+        SambaDownloadManager.getInstance().performDownload(actualDownloadRequest);
+
+    }
+
+```
+
+O método "enableAllSubtitlesForDownload()" de SambaDownloadRequest informa ao SDK que é para baixar todas as legendas da media em questão caso existam.
