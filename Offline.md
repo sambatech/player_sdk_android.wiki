@@ -445,7 +445,7 @@ Para reproduzir uma media é necessário primeiro verificar se mesma está baixa
 
             SambaMedia sambaMedia = SambaDownloadManager.getInstance().getDownloadedMedia(mediaID); // Obter a instância da media offline
 
-            // Caso seja uma media protegida por DRM, é necessário atribuir um token válido para a mesma
+            // Caso seja uma media protegida por DRM, é necessário atribuir um token válido para a mesma antes da preparação da media para a reprodução.
             SambaMediaConfig mediaConfig = (SambaMediaConfig) sambaMedia;
             if (mediaConfig.drmRequest != null) {
                 DrmRequest drmRequest = mediaConfig.drmRequest;
@@ -472,7 +472,7 @@ Para reproduzir uma media é necessário primeiro verificar se mesma está baixa
 
         } else { // Caso a media não esteja baixada a reprodução é pelo método comum
   
-            api.requestMedia(new SambaMediaRequest(mediaInfo.getProjectHash(), mediaInfo.getId()), new SambaApiCallback() {
+            api.requestMedia(new SambaMediaRequest(mediaInfo.getProjectHash(), mediaID), new SambaApiCallback() {
                 @Override
                 public void onMediaResponse(SambaMedia media) {
 
@@ -481,7 +481,7 @@ Para reproduzir uma media é necessário primeiro verificar se mesma está baixa
                     if (mediaConfig.drmRequest != null) {
                         DrmRequest drmRequest = mediaConfig.drmRequest;
 
-                        drmRequest.setToken(mediaInfo.getDrmToken());
+                        drmRequest.setToken(drmToken);
                     }
 
                     sambaPlayer.setMedia(media);
@@ -493,3 +493,4 @@ Para reproduzir uma media é necessário primeiro verificar se mesma está baixa
     }
 
 ```
+
