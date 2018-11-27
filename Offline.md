@@ -370,3 +370,15 @@ SambaDownloadManager.getInstance().startStoppedDownloads();
 
 ```
 > **Os Downloads serão reiniciados do ponto onde pararam.**
+
+### 3. Reprodução de Medias Offline
+
+3.1 Obtendo todas as medias que estão baixadas
+
+Para obter todas as medias que estão baixadas basta chamar o método "getDownloadedMedias()" em SambaDownloadManager:
+
+```java
+
+   List<SambaMedia> medias = SambaDownloadManager.getInstance().getDownloadedMedias();
+
+```
