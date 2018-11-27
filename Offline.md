@@ -10,7 +10,7 @@ Para utilizar o playback offline é necessário utilizar uma versão igual ou su
 
 ```java
 dependencies {
-    implementation 'com.sambatech.player:sdk-android:0.13.3-beta'
+    implementation 'com.sambatech.player:sdk-android:0.13.0-beta'
 }
 ```
 
