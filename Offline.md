@@ -227,7 +227,7 @@ public class OfflineActivity extends AppCompatActivity implements SambaDownloadL
     @Override
     public void onDownloadStateChanged(DownloadState downloadState) {
 
-    ...
+        ...
 
     }
 
