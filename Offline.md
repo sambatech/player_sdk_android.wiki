@@ -411,7 +411,7 @@ Para reproduzir uma media é necessário primeiro verificar se mesma está baixa
 
             SambaMedia sambaMedia = SambaDownloadManager.getInstance().getDownloadedMedia(mediaID); // Obter a instância da media offline
 
-            // Caso seja uma media protegida por DRM, é necessário atribuir um token válido para o mesmo
+            // Caso seja uma media protegida por DRM, é necessário atribuir um token válido para a mesma
             SambaMediaConfig mediaConfig = (SambaMediaConfig) sambaMedia;
             if (mediaConfig.drmRequest != null) {
                 DrmRequest drmRequest = mediaConfig.drmRequest;
