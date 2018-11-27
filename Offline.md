@@ -190,3 +190,8 @@ O método "enableAllSubtitlesForDownload()" de SambaDownloadRequest informa ao S
 Após o inicio do Download uma notificação de progresso será mostrada na gaveta de notificações do Android:
 
 ![Notification Progress](https://i.imgur.com/SJOrjDq.png) 
+
+Após a conclusão do download uma notificação de conclusão será exibida:
+
+![Completed Notification](https://i.imgur.com/UiqAnRx.png)
+
