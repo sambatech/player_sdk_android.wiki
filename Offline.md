@@ -371,7 +371,7 @@ SambaDownloadManager.getInstance().startStoppedDownloads();
 ```
 > **Os Downloads serão reiniciados do ponto onde pararam.**
 
-### 3. Reprodução de Medias Offline
+### 3. Medias Offline
 
 #### 3.1 Obtendo todas as medias que estão baixadas
 
@@ -394,3 +394,68 @@ Para obter uma as media que está baixada basta chamar o método "getDownloadedM
 ```
 
 > **O método getDownloadedMedia() retorna null caso a media não tenha sido baixada**
+
+#### 3.3 Reproduzindo uma media offline
+
+Para reproduzir uma media é necessário primeiro verificar se mesma está baixada através do método "isDownloaded(mediaID)" de SambaDownloadManager, e caso sim, chamar a o método "prepareOfflineMedia()" em uma instancia de SambaApi passando uma SambaMedia offline como primeiro parâmetro e um SambaApiCallback como segundo. O código abaixo mostra como deve ser a reprodução de uma media offline:
+
+```java
+
+    @Override
+    public void onMediaClicked(final MediaInfo mediaInfo, View view) {
+
+
+        SambaApi api = new SambaApi(this, ""); // Criar uma instância de SambaApi
+
+        if (SambaDownloadManager.getInstance().isDownloaded(mediaID)) { // Verificar se a media está baixada
+
+            SambaMedia sambaMedia = SambaDownloadManager.getInstance().getDownloadedMedia(mediaID); // Obter a instância da media offline
+
+            // Caso seja uma media protegida por DRM, é necessário atribuir um token válido para o mesmo
+            SambaMediaConfig mediaConfig = (SambaMediaConfig) sambaMedia;
+            if (mediaConfig.drmRequest != null) {
+                DrmRequest drmRequest = mediaConfig.drmRequest;
+                drmRequest.setToken(drmToken); // Token válido
+            }
+
+           
+            api.prepareOfflineMedia(sambaMedia, new SambaApiCallback() {
+                @Override
+                public void onMediaResponse(SambaMedia media) { // Invocado quando a media offline estiver pronta para ser executada
+
+                    // Neste ponto a media offline está pronta para reprodução
+                    sambaPlayer.setMedia(media);
+                    sambaPlayer.play();
+
+                }
+
+                @Override
+                public void onMediaResponseError(Exception e, SambaMediaRequest request) { // Invocado caso ocorra algum erro na preparação da media offline
+                    super.onMediaResponseError(e, request);
+                }
+            });
+
+
+        } else { // Caso a media não esteja baixada a reprodução é pelo método comum
+  
+            api.requestMedia(new SambaMediaRequest(mediaInfo.getProjectHash(), mediaInfo.getId()), new SambaApiCallback() {
+                @Override
+                public void onMediaResponse(SambaMedia media) {
+
+                    SambaMediaConfig mediaConfig = (SambaMediaConfig) media;
+
+                    if (mediaConfig.drmRequest != null) {
+                        DrmRequest drmRequest = mediaConfig.drmRequest;
+
+                        drmRequest.setToken(mediaInfo.getDrmToken());
+                    }
+
+                    sambaPlayer.setMedia(media);
+                    sambaPlayer.play();
+                }
+            });
+        }
+
+    }
+
+```
