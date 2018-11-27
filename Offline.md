@@ -507,3 +507,5 @@ Para reproduzir uma media é necessário primeiro verificar se mesma está baixa
 
 ```
 
+
+> **Caso o tempo da licença DRM expire e o usuário não tenha acesso a internet, a media protegida ficará bloqueada, necessitando uma renovação online da licença.**
