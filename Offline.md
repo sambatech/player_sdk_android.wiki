@@ -289,3 +289,7 @@ public class DownloadData {
 
 ```
 
+> **Cada um dos atributos de DownloadData devem ser acessados por seus respectivos getters e setters quando necessário**
+
+
+
