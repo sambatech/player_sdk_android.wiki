@@ -256,7 +256,7 @@ Ao ser invocado, o callback "public void onDownloadStateChanged(DownloadState do
 public class DownloadState {
 
     public float downloadPercentage; // Fornece a porcentagem atual do download, podendo ser de 0.0 a 100.0
-    public DownloadData downloadData; // Objeto que fornece dados complementares sobre o download, incluindo o id da Samba Media ao qual está relacionado. (Descrição a no tópico 2.2.2.1)
+    public DownloadData downloadData; // Objeto que fornece dados complementares sobre o download, incluindo o id da Samba Media ao qual está relacionado. (Descrição no tópico 2.2.2.1)
     public State state; // Fornece o estado atual do download em questão
 
     public enum State { // Enumeração que representa um estado de um download
