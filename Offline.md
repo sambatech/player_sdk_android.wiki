@@ -195,6 +195,10 @@ Após a conclusão do download uma notificação de conclusão será exibida:
 
 ![Completed Notification](https://i.imgur.com/UiqAnRx.png)
 
+Caso o download tenha legendas associadas, a mesmas serão baixadas ao final do download da media e será mostrada uma notificação de conclusão:
+
+![Subtitle Notification](https://i.imgur.com/XfXzOeP.png)
+
 #### 2.2 Escutando status de downloads
 
 Através de SambaDownloadManager é possível obter status de downloads durante os seus progressos, para isso basta adicionar uma implementação de SambaDownloadListener:
