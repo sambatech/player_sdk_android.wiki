@@ -247,7 +247,7 @@ public class OfflineActivity extends AppCompatActivity implements SambaDownloadL
 > **É altamente recomendado sempre adicionar os SambaDownloadListener`s no método "onCreate()" e remover no método "onDestroy()" de Activities ou Fragments.**
 
 
-##### 2.2.2 A classe DownloadState
+##### 2.2.2 Obtendo o estado de um download através de DownloadState
 
 Ao ser invocado, o callback "public void onDownloadStateChanged(DownloadState downloadState)" retorna uma instância de DownloadState que é uma classe responsável pro fornecer dados de downloads que estão em andamento. Abaixo da descrição dos atributos e da enumeração State que faz parte do contexto:
 
@@ -256,7 +256,7 @@ Ao ser invocado, o callback "public void onDownloadStateChanged(DownloadState do
 public class DownloadState {
 
     public float downloadPercentage; // Fornece a porcentagem atual do download, podendo ser de 0.0 a 100.0
-    public DownloadData downloadData; // Objeto que fornece dados complementares sobre o download, incluindo o id da Samba Media ao qual está relacionado.
+    public DownloadData downloadData; // Objeto que fornece dados complementares sobre o download, incluindo o id da Samba Media ao qual está relacionado. (Descrição a no tópico 2.2.2.1)
     public State state; // Fornece o estado atual do download em questão
 
     public enum State { // Enumeração que representa um estado de um download
@@ -271,5 +271,7 @@ public class DownloadState {
 }
 
 ```
+
+###### 2.2.2.1 A classe DownloadData
 
 
