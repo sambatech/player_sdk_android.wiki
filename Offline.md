@@ -244,4 +244,6 @@ public class OfflineActivity extends AppCompatActivity implements SambaDownloadL
 
 ```
 
+> **É altamente recomendado sempre adicionar os SambaDownloadListener`s no método "onCreate()" e remover no método "onDestroy()" de Activities ou Fragments.**
+
 
