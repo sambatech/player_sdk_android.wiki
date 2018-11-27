@@ -31,6 +31,7 @@ O Offline Playback do Samba Player tem como objetivo oferecer a capacidade do us
     - Download de Licenças para playback offline
     - Gerenciamento de expiração de licenças durante grandes períodos de inatividade
     - Playback offline de medias protegidas
+    - Ocultamento de imagem do video durante screenshots e espelhamento de tela para medias protegidas (online ou offline)
 
 
 
