@@ -369,4 +369,4 @@ E para reiniciar todos os downloads basta invocar o método "startStoppedDownloa
 SambaDownloadManager.getInstance().startStoppedDownloads();
 
 ```
-> **Os Downloads serão reiniciados do ponto onde pararam**
+> **Os Downloads serão reiniciados do ponto onde pararam.**
