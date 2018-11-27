@@ -175,7 +175,6 @@ Para iniciar um download basta invocar para o método "SambaDownloadManager.getI
         SambaDownloadManager.getInstance().performDownload(actualDownloadRequest);
 
     }
-
-```
+```
 
 O método "enableAllSubtitlesForDownload()" de SambaDownloadRequest informa ao SDK que é para baixar todas as legendas da media em questão caso existam.
