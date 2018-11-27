@@ -197,7 +197,7 @@ Após a conclusão do download uma notificação de conclusão será exibida:
 
 #### 2.2 Escutando status de downloads
 
-Através de SambaDownloadManager é possível obter status do downloads durante os seus progressos, para isso basta adicionar uma implementação de SambaDownloadListener:
+Através de SambaDownloadManager é possível obter status de downloads durante os seus progressos, para isso basta adicionar uma implementação de SambaDownloadListener:
 
 ```java
 public interface SambaDownloadListener {
@@ -208,5 +208,40 @@ public interface SambaDownloadListener {
 o callback "void onDownloadStateChanged(DownloadState downloadState);" é invocado toda vez que um status de download muda na aplicação, seja o status de um download que está sendo executado, seja para os downloads que estão em fila esperando para iniciarem.
 
 ##### 2.2.1 Adicionando e removendo SambaDownloadListener
+
+Para adicionar um SambaDownloadListener basta invocar o método "SambaDownloadManager.getInstance().addDownloadListener(listener);" e para remover o método "SambaDownloadManager.getInstance().removeDownloadListener(listener);". Abaixo o exemplo em uma Activity:
+
+```java
+
+public class OfflineActivity extends AppCompatActivity implements SambaDownloadListener {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        ...
+
+        SambaDownloadManager.getInstance().addDownloadListener(this);
+    }
+
+    @Override
+    public void onDownloadStateChanged(DownloadState downloadState) {
+
+    ...
+
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        ...
+
+        SambaDownloadManager.getInstance().removeDownloadListener(this);
+    }
+
+}
+
+```
 
 
