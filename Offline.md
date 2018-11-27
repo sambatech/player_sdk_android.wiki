@@ -34,7 +34,7 @@ public class MainApplication extends Application {
 
 ```
 
-> Caso SambaDownloadManager não seja inicializado, o SDK lançará uma RuntimeException quando qualquer método em SambaDownloadManager.getInstance() for invocado.
+> **Caso SambaDownloadManager não seja inicializado, o SDK lançará uma RuntimeException quando qualquer método em SambaDownloadManager.getInstance() for invocado.**
 
 ### 2. Download de Medias
 
@@ -121,7 +121,7 @@ public class SambaDownloadRequest {
 }
 ```
 
-> Cada um dos atributos de SambaDownloadRequest devem ser acessados por seus respectivos getters e setters quando necessário
+> **Cada um dos atributos de SambaDownloadRequest devem ser acessados por seus respectivos getters e setters quando necessário**
 
 ###### 2.1.3.1 SambaTrack
 
@@ -138,9 +138,17 @@ public class SambaTrack {
 }
 ```
 
-> Cada um dos atributos de SambaTrack devem ser acessados por seus respectivos getters e setters quando necessário
+> **Cada um dos atributos de SambaTrack devem ser acessados por seus respectivos getters e setters quando necessário**
 
 O método "toString()" de SambaTrack retorna Strings no formato "1920 x 1080 - 3526,97 MB" quando video e "inglês, Estéreo - 1,50 MB" quando aúdio. 
+
+
+Através de SambaTrack é possível construir uma interface para o usuário selecionar qual resolução o mesmo deseja baixar mostrando o tamanho que a mesma ocupará na memória. Abaixo um exemplo de layout:
+
+![Resolutions Dialog](https://i.imgur.com/MZZ6o59.png)
+
+
+> **É possível que o usuário baixe mais de uma resolução de uma media, porém é altamente recomendado a criação de uma interface em que o mesmo possa selecionar apenas uma, com isso, há economia de recursos no aparelho do usuário.**
 
 ###### 2.1.3.2 SambaSubtitle
 
@@ -152,7 +160,7 @@ public class SambaSubtitle {
 }
 ```
 
-> Cada um dos atributos de SambaSubtitle devem ser acessados por seus respectivos getters e setters quando necessário
+> **Cada um dos atributos de SambaSubtitle devem ser acessados por seus respectivos getters e setters quando necessário**
 
 ##### 2.1.4 Iniciando o download
 
