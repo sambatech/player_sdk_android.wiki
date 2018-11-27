@@ -233,6 +233,18 @@ Caso o download tenha legendas associadas, a mesmas serão baixadas ao final do 
 
 ![Subtitle Notification](https://i.imgur.com/XfXzOeP.png)
 
+##### 2.1.5 Configurando notificações de download
+
+Através de SambaDownloadManager é possível a colocar uma PendingIntent que deve ser acionada quando o usuário clicar em notificações de download na gaveta de notificações. Para isso basta chamar o método "setPendingIntentForDownloadNotifications" passando a PendingIntent como parâmetro.
+
+```java
+
+ SambaDownloadManager.getInstance().setPendingIntentForDownloadNotifications(mPendingIntent);
+
+```
+
+> **Caso nenhuma PendingIntent seja passada para SambaDownloadManager as notificações abrirão a Launch Activity da aplicação.**
+
 #### 2.2 Escutando status de downloads
 
 Através de SambaDownloadManager é possível obter status de downloads durante os seus progressos, para isso basta adicionar uma implementação de SambaDownloadListener:
