@@ -382,3 +382,15 @@ Para obter todas as medias que estão baixadas basta chamar o método "getDownlo
    List<SambaMedia> medias = SambaDownloadManager.getInstance().getDownloadedMedias();
 
 ```
+
+#### 3.2 Obtendo uma media que está baixada
+
+Para obter uma as media que está baixada basta chamar o método "getDownloadedMedia()" em SambaDownloadManager passando o id da media como parametro:
+
+```java
+
+   SambaMedia media = SambaDownloadManager.getInstance().getDownloadedMedia(mediaID);
+
+```
+
+> **O método getDownloadedMedia() retorna null caso a media não tenha sido baixada**
