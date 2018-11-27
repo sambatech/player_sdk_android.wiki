@@ -186,3 +186,7 @@ Para iniciar um download basta invocar para o método "SambaDownloadManager.getI
 ```
 
 O método "enableAllSubtitlesForDownload()" de SambaDownloadRequest informa ao SDK que é para baixar todas as legendas da media em questão caso existam.
+
+Após o inicio do Download uma notificação de progresso será mostrada na gaveta de notificações do Android:
+
+![Notification Progress](https://i.imgur.com/SJOrjDq.png) 
