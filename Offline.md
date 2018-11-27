@@ -276,8 +276,7 @@ public class DownloadState {
 
 A classe DownloadData é responsável por fornecer dados essenciais e complementares de downloads que estão em andamento ou na fila de downloads a ser realizados. Abaixo a descrição dos atributos:
 
-```java
-
+```java
 public class DownloadData {
 
     private String mediaId; // ID da Samba Media ao qual o download está relacionado
