@@ -316,9 +316,9 @@ Para cancelar um download em andamento basta invocar o método "cancelDownload()
 
 ```java
 
- if (SambaDownloadManager.getInstance().isDownloading("Media ID ...")) {
+ if (SambaDownloadManager.getInstance().isDownloading(mediaID)) {
 
-    SambaDownloadManager.getInstance().cancelDownload(mediaInfo.getId());
+    SambaDownloadManager.getInstance().cancelDownload(mediaID);
   
  }
 
