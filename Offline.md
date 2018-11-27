@@ -352,4 +352,21 @@ if (SambaDownloadManager.getInstance().isDownloaded(mediaID)) {
 
 > **O método "isDownloaded(mediaID)" pode ser utilizado para verificar se uma media já foi baixada**
 
+##### 2.2.5 Pausando e reiniciando todos os downloads
+
+Para pausar todos os downloads basta invocar o método "stopAllDownloads()"
+
+```java
+
+SambaDownloadManager.getInstance().stopAllDownloads();
+
+```
+
+E para reiniciar todos os downloads basta invocar o método "startStoppedDownloads()"
+
+```java
+
+SambaDownloadManager.getInstance().startStoppedDownloads();
+
+```
 
