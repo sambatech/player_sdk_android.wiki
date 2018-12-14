@@ -343,11 +343,11 @@ public class DownloadData {
 > **Cada um dos atributos de DownloadData devem ser acessados por seus respectivos getters e setters quando necessário**
 
 
-#### 2.2 Gerenciando downloads
+#### 2.3 Gerenciando downloads
 
 Através de SambaDownloadManager é possível efetuar diversas operações relacionadas a downloads, como cancelar, pausar todos, deletar, etc.
 
-##### 2.2.1 Cancelando todos os downloads em andamento ou em fila
+##### 2.3.1 Cancelando todos os downloads em andamento ou em fila
 
 Para cancelar todos os downloads em andamento basta invocar o método "cancelAllDownloads()" em SambaDownloadManager:
 
@@ -357,7 +357,7 @@ SambaDownloadManager.getInstance().cancelAllDownloads();
 
 ```
 
-##### 2.2.2 Cancelando um download em andamento ou em fila
+##### 2.3.2 Cancelando um download em andamento ou em fila
 
 Para cancelar um download em andamento basta invocar o método "cancelDownload()" em SambaDownloadManager passando o id da media:
 
@@ -373,7 +373,7 @@ Para cancelar um download em andamento basta invocar o método "cancelDownload()
 
 > **O método "isDownloading(mediaID)" pode ser utilizado para verificar se uma media está sendo baixada**
 
-##### 2.2.3 Deletando todos os downloads
+##### 2.3.3 Deletando todos os downloads
 
 Para deletar todos os downloads basta invocar o método "deleteAllDownloads()" em SambaDownloadManager:
 
@@ -383,7 +383,7 @@ SambaDownloadManager.getInstance().deleteAllDownloads();
 
 ```
 
-##### 2.2.4 Deletando um download
+##### 2.3.4 Deletando um download
 
 Para deletar um download em andamento basta invocar o método "deleteDownload()" em SambaDownloadManager passando o id da media:
 
@@ -399,7 +399,7 @@ if (SambaDownloadManager.getInstance().isDownloaded(mediaID)) {
 
 > **O método "isDownloaded(mediaID)" pode ser utilizado para verificar se uma media já foi baixada**
 
-##### 2.2.5 Pausando e reiniciando todos os downloads
+##### 2.3.5 Pausando e reiniciando todos os downloads
 
 Para pausar todos os downloads basta invocar o método "stopAllDownloads()"
 
